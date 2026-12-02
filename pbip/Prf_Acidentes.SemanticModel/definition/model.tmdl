@@ -42,6 +42,10 @@ ref table Dim_Tipo_Acidente
 ref table Dim_Condicoes
 ref table Fato_Acidente
 ref table Medidas
+ref table Dim_Calendario
+ref table DateTableTemplate_6edac71c-9a03-40b0-a189-5da263700a9c
+ref table LocalDateTable_e59576b9-898c-43dd-811f-7db90df62262
+ref table Dim_Hora
 
 ref cultureInfo pt-BR
 

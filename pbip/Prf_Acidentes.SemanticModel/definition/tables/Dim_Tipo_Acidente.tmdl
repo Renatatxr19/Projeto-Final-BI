@@ -12,9 +12,12 @@ table Dim_Tipo_Acidente
 
 	column chave_tipo
 		dataType: string
+		isHidden
 		lineageTag: da78cdd8-3aab-4f6a-a42f-b76d03968288
 		summarizeBy: none
 		sourceColumn: chave_tipo
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

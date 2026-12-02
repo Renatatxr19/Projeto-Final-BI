@@ -1,0 +1,70 @@
+table Dim_Hora
+	lineageTag: 7579575a-1335-4adf-868a-896381fcd392
+
+	column Value
+		formatString: 0
+		lineageTag: 6a6d228e-e4eb-4dd8-904b-44d52b199927
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_Hora
+		formatString: 0
+		lineageTag: edb4ea0d-5623-40f1-9769-59eb00c0cd2e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SK_Hora]
+
+		annotation SummarizationSetBy = Automatic
+
+	column hora
+		lineageTag: 54b4c340-b957-4d0b-b75e-d3aca09d427d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [hora]
+		sortByColumn: faixa_ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column faixa_horaria
+		lineageTag: 9e01d303-e049-45a9-93b3-1ecdc90ff2d2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [faixa_horaria]
+		sortByColumn: faixa_ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column faixa_ordem =
+			
+			SWITCH(TRUE(),
+			    [SK_Hora] < 6, 1,
+			    [SK_Hora] < 12, 2,
+			    [SK_Hora] < 18, 3,
+			    4)
+		formatString: 0
+		lineageTag: f16aa543-e773-4eb9-a279-c2ee37beabd9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Hora = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    GENERATESERIES(0, 23, 1),
+				    "SK_Hora", [Value],
+				    "hora", FORMAT([Value], "00") & "h",
+				    "faixa_horaria",
+				        SWITCH(TRUE(),
+				            [Value] < 6, "Madrugada (0h-5h)",
+				            [Value] < 12, "Manhã (6h-11h)",
+				            [Value] < 18, "Tarde (12h-17h)",
+				            "Noite (18h-23h)")
+				)
+
+	annotation PBI_Id = 24e4485df3844597ba23762be979e42f
+

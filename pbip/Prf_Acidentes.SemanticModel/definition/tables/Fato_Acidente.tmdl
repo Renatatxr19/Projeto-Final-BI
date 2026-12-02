@@ -14,7 +14,7 @@ table Fato_Acidente
 		dataType: int64
 		formatString: 0
 		lineageTag: 4eac2b82-bf7e-4982-9d82-9381ec947524
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: SK_Data
 
 		annotation SummarizationSetBy = Automatic
@@ -23,7 +23,7 @@ table Fato_Acidente
 		dataType: int64
 		formatString: 0
 		lineageTag: 26788d52-0b16-4330-a431-55f40be7244d
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: SK_Hora
 
 		annotation SummarizationSetBy = Automatic

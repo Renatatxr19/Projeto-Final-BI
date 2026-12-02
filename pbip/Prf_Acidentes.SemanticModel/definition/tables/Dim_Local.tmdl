@@ -12,9 +12,12 @@ table Dim_Local
 
 	column chave_local
 		dataType: string
+		isHidden
 		lineageTag: 42307a6a-aeec-4185-84ee-6d289d3ccccb
 		summarizeBy: none
 		sourceColumn: chave_local
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
