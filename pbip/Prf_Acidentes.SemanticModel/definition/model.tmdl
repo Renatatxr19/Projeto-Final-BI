@@ -7,9 +7,41 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
+queryGroup Fontes
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup staging
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup Dimensoes
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup Fato
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup Parametros
+
+	annotation PBI_QueryGroupOrder = 4
+
+queryGroup Medidas
+
+	annotation PBI_QueryGroupOrder = 5
+
 annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["datatran2023","datatran2024","datatran2025","datatran2026","CaminhoDados","stg_acidentes","Dim_Local","Dim_Tipo_Acidente","Dim_Condicoes","Fato_Acidente","Medidas"]
+
+ref table Dim_Local
+ref table Dim_Tipo_Acidente
+ref table Dim_Condicoes
+ref table Fato_Acidente
+ref table Medidas
 
 ref cultureInfo pt-BR
 

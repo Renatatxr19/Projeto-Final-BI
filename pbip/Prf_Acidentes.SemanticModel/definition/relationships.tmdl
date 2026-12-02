@@ -1,0 +1,12 @@
+relationship AutoDetected_4893b285-adb3-420a-89cc-19dc8ff4f61b
+	fromColumn: Fato_Acidente.SK_Local
+	toColumn: Dim_Local.SK_Local
+
+relationship AutoDetected_1c7c9923-9b6c-4921-a690-014e6ca3f921
+	fromColumn: Fato_Acidente.SK_Tipo_Acidente
+	toColumn: Dim_Tipo_Acidente.SK_Tipo_Acidente
+
+relationship AutoDetected_5b2aacc7-1ca2-4e6d-ac4e-fc0f447bccd6
+	fromColumn: Fato_Acidente.SK_Condicoes
+	toColumn: Dim_Condicoes.SK_Condicoes
+

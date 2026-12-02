@@ -1,0 +1,201 @@
+table Fato_Acidente
+	lineageTag: 07a20f43-a37f-4494-9703-72f020d3e40f
+
+	column id_acidente
+		dataType: int64
+		formatString: 0
+		lineageTag: afae54af-278d-4b63-a9e7-55e22af4cfe5
+		summarizeBy: sum
+		sourceColumn: id_acidente
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_Data
+		dataType: int64
+		formatString: 0
+		lineageTag: 4eac2b82-bf7e-4982-9d82-9381ec947524
+		summarizeBy: sum
+		sourceColumn: SK_Data
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_Hora
+		dataType: int64
+		formatString: 0
+		lineageTag: 26788d52-0b16-4330-a431-55f40be7244d
+		summarizeBy: sum
+		sourceColumn: SK_Hora
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_Local
+		dataType: int64
+		formatString: 0
+		lineageTag: a047a04d-99e4-4413-9702-2cb500306326
+		summarizeBy: none
+		sourceColumn: SK_Local
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_Tipo_Acidente
+		dataType: int64
+		formatString: 0
+		lineageTag: ffebcd10-b082-455f-9345-fb9611c8d373
+		summarizeBy: none
+		sourceColumn: SK_Tipo_Acidente
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_Condicoes
+		dataType: int64
+		formatString: 0
+		lineageTag: 8fdef1d1-7e47-4c5d-818c-65491fee8598
+		summarizeBy: none
+		sourceColumn: SK_Condicoes
+
+		annotation SummarizationSetBy = Automatic
+
+	column pessoas
+		dataType: int64
+		formatString: 0
+		lineageTag: 3aef6e84-798c-49c7-8d7e-c69de85d7990
+		summarizeBy: sum
+		sourceColumn: pessoas
+
+		annotation SummarizationSetBy = Automatic
+
+	column mortos
+		dataType: int64
+		formatString: 0
+		lineageTag: b3160c48-27fe-4524-b66f-1d52092639f0
+		summarizeBy: sum
+		sourceColumn: mortos
+
+		annotation SummarizationSetBy = Automatic
+
+	column feridos_leves
+		dataType: int64
+		formatString: 0
+		lineageTag: 452dff22-d7bd-434e-909c-0134cd899f96
+		summarizeBy: sum
+		sourceColumn: feridos_leves
+
+		annotation SummarizationSetBy = Automatic
+
+	column feridos_graves
+		dataType: int64
+		formatString: 0
+		lineageTag: 2467c9cf-c58b-469f-8a55-56e343e56c7e
+		summarizeBy: sum
+		sourceColumn: feridos_graves
+
+		annotation SummarizationSetBy = Automatic
+
+	column feridos
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b350ddc-78e3-40f1-84a0-3226671c70e5
+		summarizeBy: sum
+		sourceColumn: feridos
+
+		annotation SummarizationSetBy = Automatic
+
+	column ilesos
+		dataType: int64
+		formatString: 0
+		lineageTag: f24338f4-fa9f-4fb6-8ebb-15e57b78d181
+		summarizeBy: sum
+		sourceColumn: ilesos
+
+		annotation SummarizationSetBy = Automatic
+
+	column ignorados
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a8dd18c-4013-4d18-9c3a-8bebe1ecec6b
+		summarizeBy: sum
+		sourceColumn: ignorados
+
+		annotation SummarizationSetBy = Automatic
+
+	column veiculos
+		dataType: int64
+		formatString: 0
+		lineageTag: 45bc627b-b6d5-4f71-b77b-5faddebac6c2
+		summarizeBy: sum
+		sourceColumn: veiculos
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_fatal
+		dataType: int64
+		formatString: 0
+		lineageTag: 1311e357-c5bf-4a1b-8fd5-315b405f0185
+		summarizeBy: sum
+		sourceColumn: flag_fatal
+
+		annotation SummarizationSetBy = Automatic
+
+	column km
+		dataType: double
+		lineageTag: 4eba54b8-a3dd-4459-946b-b56f9d635fd4
+		summarizeBy: sum
+		sourceColumn: km
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column latitude
+		dataType: double
+		lineageTag: 34d0e852-1e47-4e4f-8444-92c78c384dc2
+		summarizeBy: sum
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column longitude
+		dataType: double
+		lineageTag: 5f22805e-2fc7-4fec-bf9f-67e42f249598
+		summarizeBy: sum
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fato_Acidente = m
+		mode: import
+		queryGroup: Fato
+		source =
+				let
+				    Fonte = stg_acidentes,
+				
+				    MLocal = Table.NestedJoin(Fonte, {"chave_local"}, Dim_Local, {"chave_local"}, "L", JoinKind.LeftOuter),
+				    ELocal = Table.ExpandTableColumn(MLocal, "L", {"SK_Local"}),
+				
+				    MTipo = Table.NestedJoin(ELocal, {"chave_tipo"}, Dim_Tipo_Acidente, {"chave_tipo"}, "T", JoinKind.LeftOuter),
+				    ETipo = Table.ExpandTableColumn(MTipo, "T", {"SK_Tipo_Acidente"}),
+				
+				    MCond = Table.NestedJoin(ETipo, {"chave_condicoes"}, Dim_Condicoes, {"chave_condicoes"}, "C", JoinKind.LeftOuter),
+				    ECond = Table.ExpandTableColumn(MCond, "C", {"SK_Condicoes"}),
+				
+				    SKData = Table.AddColumn(ECond, "SK_Data",
+				        each Date.Year([data_inversa]) * 10000 + Date.Month([data_inversa]) * 100 + Date.Day([data_inversa]), Int64.Type),
+				    SKHora = Table.AddColumn(SKData, "SK_Hora", each Time.Hour([horario]), Int64.Type),
+				    Fatal = Table.AddColumn(SKHora, "flag_fatal", each if [mortos] > 0 then 1 else 0, Int64.Type),
+				
+				    Renomeia = Table.RenameColumns(Fatal, {{"id", "id_acidente"}}),
+				    Final = Table.SelectColumns(Renomeia, {
+				        "id_acidente", "SK_Data", "SK_Hora", "SK_Local", "SK_Tipo_Acidente", "SK_Condicoes",
+				        "pessoas", "mortos", "feridos_leves", "feridos_graves", "feridos", "ilesos", "ignorados",
+				        "veiculos", "flag_fatal", "km", "latitude", "longitude"})
+				in
+				    Final
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

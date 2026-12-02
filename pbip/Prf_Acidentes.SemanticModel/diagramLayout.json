@@ -7,9 +7,75 @@
         "x": 0,
         "y": 0
       },
-      "nodes": [],
+      "nodes": [
+        {
+          "location": {
+            "x": 637.61088418787949,
+            "y": 511.91076796997493
+          },
+          "nodeIndex": "Dim_Condicoes",
+          "nodeLineageTag": "2a129058-d423-4fda-aa77-0a38d90c4e6e",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.9106045733165,
+            "y": 18.518518518518519
+          },
+          "nodeIndex": "Dim_Local",
+          "nodeLineageTag": "5253037d-9fc0-439e-ab41-c7e2759bbd5d",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 22.222222222222229,
+            "y": 563.136143630873
+          },
+          "nodeIndex": "Dim_Tipo_Acidente",
+          "nodeLineageTag": "d17fa8c6-da4d-4eb3-9913-41efabccbf20",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 317.16278886463709,
+            "y": 275.32812300439093
+          },
+          "nodeIndex": "Fato_Acidente",
+          "nodeLineageTag": "07a20f43-a37f-4494-9703-72f020d3e40f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 951.05875272146454,
+            "y": 243.6590876886911
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "0cdcb452-1062-4e19-a446-8eb395c810e3",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
       "name": "Todas as tabelas",
-      "zoomValue": 100,
+      "zoomValue": 54,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,
