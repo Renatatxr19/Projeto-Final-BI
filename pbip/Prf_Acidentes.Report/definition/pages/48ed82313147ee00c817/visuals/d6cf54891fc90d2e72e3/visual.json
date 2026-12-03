@@ -1,0 +1,163 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "d6cf54891fc90d2e72e3",
+  "position": {
+    "x": 746.15384615384608,
+    "y": 0,
+    "z": 2,
+    "height": 378.84615384615381,
+    "width": 546.15384615384619,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Tipo_Acidente"
+                    }
+                  },
+                  "Property": "tipo_acidente"
+                }
+              },
+              "queryRef": "Dim_Tipo_Acidente.tipo_acidente",
+              "nativeQueryRef": "tipo_acidente",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Total Acidentes"
+                }
+              },
+              "queryRef": "Medidas.Total Acidentes",
+              "nativeQueryRef": "Total Acidentes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Total Mortos"
+                }
+              },
+              "queryRef": "Medidas.Total Mortos",
+              "nativeQueryRef": "Total Mortos"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "Total Acidentes"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tipos de acidente e mortos'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6d8293184c8272285f86",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Tipo_Acidente"
+              }
+            },
+            "Property": "tipo_acidente"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "726aa92bd7a1487b1e5a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Total Acidentes"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0d4cc7635a8a973f66d0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Total Mortos"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

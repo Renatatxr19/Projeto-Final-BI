@@ -1,13 +1,8 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "438957f1f802e6b0ce53",
-  "displayName": "Página 1",
+  "displayName": "Mapa de Ocorrências",
   "displayOption": "FitToPage",
   "height": 1080,
-  "width": 1920,
-  "pageBinding": {
-    "name": "97a7cb679896a2c32260",
-    "type": "Default",
-    "parameters": []
-  }
+  "width": 1920
 }

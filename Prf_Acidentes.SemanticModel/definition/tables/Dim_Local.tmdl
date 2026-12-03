@@ -1,0 +1,90 @@
+table Dim_Local
+	lineageTag: 5253037d-9fc0-439e-ab41-c7e2759bbd5d
+
+	column SK_Local
+		dataType: int64
+		formatString: 0
+		lineageTag: b9bdf0c1-6b80-4db1-964c-041831e60c7b
+		summarizeBy: none
+		sourceColumn: SK_Local
+
+		annotation SummarizationSetBy = Automatic
+
+	column chave_local
+		dataType: string
+		isHidden
+		lineageTag: 42307a6a-aeec-4185-84ee-6d289d3ccccb
+		summarizeBy: none
+		sourceColumn: chave_local
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: 623fc728-876a-4fd7-ae00-5152eb754758
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column municipio
+		dataType: string
+		lineageTag: 6d9b854d-e756-4abc-a00e-b45b62a84d5b
+		summarizeBy: none
+		sourceColumn: municipio
+
+		annotation SummarizationSetBy = Automatic
+
+	column br
+		dataType: int64
+		formatString: 0
+		lineageTag: e3d157a0-66b3-4745-bb26-27ec68df5bd7
+		summarizeBy: none
+		sourceColumn: br
+
+		annotation SummarizationSetBy = Automatic
+
+	column regional
+		dataType: string
+		lineageTag: fffdcfcc-4d05-4a25-ac30-49b87a832bbe
+		summarizeBy: none
+		sourceColumn: regional
+
+		annotation SummarizationSetBy = Automatic
+
+	column delegacia
+		dataType: string
+		lineageTag: f2d75963-7191-4bcb-9971-4acea184cc9c
+		summarizeBy: none
+		sourceColumn: delegacia
+
+		annotation SummarizationSetBy = Automatic
+
+	column uop
+		dataType: string
+		lineageTag: b7a362c0-f2e4-404c-85c0-7b6a72e2c8e7
+		summarizeBy: none
+		sourceColumn: uop
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Local = m
+		mode: import
+		queryGroup: Dimensoes
+		source =
+				let
+				    Cols = Table.SelectColumns(stg_acidentes,
+				        {"chave_local", "uf", "municipio", "br", "regional", "delegacia", "uop"}),
+				    Distintos = Table.Distinct(Cols, {"chave_local"}),
+				    SK = Table.AddIndexColumn(Distintos, "SK_Local", 1, 1, Int64.Type),
+				    Ordem = Table.ReorderColumns(SK,
+				        {"SK_Local", "chave_local", "uf", "municipio", "br", "regional", "delegacia", "uop"})
+				in
+				    Ordem
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

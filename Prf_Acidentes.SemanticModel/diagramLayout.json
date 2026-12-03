@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 637.61088418787949,
+            "y": 535.05891611812308
+          },
+          "nodeIndex": "Dim_Condicoes",
+          "nodeLineageTag": "2a129058-d423-4fda-aa77-0a38d90c4e6e",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 563.355049017761,
+            "y": 0
+          },
+          "nodeIndex": "Dim_Local",
+          "nodeLineageTag": "5253037d-9fc0-439e-ab41-c7e2759bbd5d",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 22.222222222222229,
+            "y": 586.284291779021
+          },
+          "nodeIndex": "Dim_Tipo_Acidente",
+          "nodeLineageTag": "d17fa8c6-da4d-4eb3-9913-41efabccbf20",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 317.16278886463709,
+            "y": 298.476271152539
+          },
+          "nodeIndex": "Fato_Acidente",
+          "nodeLineageTag": "07a20f43-a37f-4494-9703-72f020d3e40f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 75.799493462205618,
+            "y": 44.733161762765242
+          },
+          "nodeIndex": "Dim_Calendario",
+          "nodeLineageTag": "839d1700-8856-4f01-a99f-094f82b35806",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 973.94764161035346,
+            "y": 253.99242102202453
+          },
+          "nodeIndex": "Dim_Hora",
+          "nodeLineageTag": "7579575a-1335-4adf-868a-896381fcd392",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1007.9476416103537,
+            "y": 0
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "64f5a07d-1050-4e21-8436-4375de938bba",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 54,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

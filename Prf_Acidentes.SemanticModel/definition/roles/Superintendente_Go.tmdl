@@ -1,0 +1,7 @@
+role Superintendente_Go
+	modelPermission: read
+
+	tablePermission Dim_Local = [uf] == "GO"
+
+	annotation PBI_Id = e6cbe0a4637846af93ff184fab9fea49
+

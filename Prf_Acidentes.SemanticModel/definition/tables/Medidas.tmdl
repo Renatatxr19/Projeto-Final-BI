@@ -1,0 +1,154 @@
+table Medidas
+	lineageTag: 64f5a07d-1050-4e21-8436-4375de938bba
+
+	measure 'Total Mortos' = SUM(Fato_Acidente[mortos])
+		formatString: 0
+		lineageTag: 0135abe4-3238-4cd6-80ea-3a9bfe231845
+
+		changedProperty = IsHidden
+
+	measure 'Total Acidentes' = COUNTROWS(Fato_Acidente)
+		formatString: 0
+		lineageTag: 78207972-806b-4f6b-9439-40a058bae00c
+
+		changedProperty = IsHidden
+
+	measure 'Total Feridos' = SUM(Fato_Acidente[feridos])
+		formatString: 0
+		lineageTag: 7f1db11f-9d8c-42d2-93e5-1bc65c64efd0
+
+		changedProperty = IsHidden
+
+	measure 'Total Veiculos' = ```
+			SUM(Fato_Acidente[veiculos])
+			
+			```
+		formatString: 0
+		lineageTag: ca96d5a5-2a66-4547-8fe1-1bba9c6a485b
+
+		changedProperty = IsHidden
+
+	measure 'Total Pessoas' = SUM(Fato_Acidente[pessoas])
+		formatString: 0
+		lineageTag: 0631de0d-e6fd-4f64-84d6-7f88ba7acd6f
+
+		changedProperty = IsHidden
+
+	measure 'Municipios Afetados' = DISTINCTCOUNT(Dim_Local[municipio])
+		formatString: 0
+		lineageTag: bcfa6610-6c32-4fd6-a1bd-19394ca3821c
+
+		changedProperty = IsHidden
+
+	measure 'Acidentes Fatais' = CALCULATE([Total Acidentes], Fato_Acidente[flag_fatal] = 1)
+		formatString: 0
+		lineageTag: 94436563-6f41-4b33-ab41-8c28c2281d09
+
+		changedProperty = IsHidden
+
+	measure 'Acidentes Noturnos' =
+			
+			CALCULATE([Total Acidentes], Dim_Condicoes[fase_dia] = "Plena Noite")
+		formatString: 0
+		lineageTag: c1b07cd1-12e6-4103-a14a-342fecfaa957
+
+		changedProperty = IsHidden
+
+	measure 'Acidentes Fim de Semana' = ```
+			
+			CALCULATE([Total Acidentes], Dim_Calendario[fim_de_semana] = "Sim")
+			
+			```
+		formatString: 0
+		lineageTag: 0b43047a-482a-4f31-b370-4e8a1a3123ca
+
+		changedProperty = IsHidden
+
+	measure 'Acidentes Fatais Noturnos' =
+			
+			CALCULATE([Total Acidentes], Fato_Acidente[flag_fatal] = 1, Dim_Condicoes[fase_dia] = "Plena Noite")
+		formatString: 0
+		lineageTag: 48e6dedc-9e6f-4c72-9681-59307bdbc1fe
+
+		changedProperty = IsHidden
+
+	measure 'Acidentes YTD' = ```
+			TOTALYTD([Total Acidentes], Dim_Calendario[Date])
+			
+			```
+		formatString: 0
+		lineageTag: fdf1be6c-9fe6-4bc8-b3da-eabd654ad796
+
+		changedProperty = IsHidden
+
+	measure 'Acidentes Ano Anterior' =
+			
+			-- Mesmo período do ano anterior
+			CALCULATE([Total Acidentes], SAMEPERIODLASTYEAR(Dim_Calendario[Date]))
+		formatString: 0
+		lineageTag: 86ff945b-6dd3-4231-bb91-b5f58c83ee27
+
+		changedProperty = IsHidden
+
+	measure 'Variacao YoY %' = ```
+			
+			-- Variação percentual contra o mesmo período do ano anterior
+			DIVIDE([Total Acidentes] - [Acidentes Ano Anterior], [Acidentes Ano Anterior])
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: dea7bfbb-2988-4c12-8e07-063d43722174
+
+		changedProperty = IsHidden
+
+	measure 'Acidentes Mes Anterior' =
+			
+			CALCULATE([Total Acidentes], DATEADD(Dim_Calendario[Date], -1, MONTH))
+		formatString: 0
+		lineageTag: c4937fce-9218-4398-bcc9-97998fd3a263
+
+		changedProperty = IsHidden
+
+	measure 'Taxa de Letalidade %' = ```
+			DIVIDE([Total Mortos], [Total Acidentes])
+			
+			```
+		lineageTag: b2d13ff7-900c-47cd-b65c-a9ab37b87fbe
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Acidentes Fatais' = DIVIDE([Acidentes Fatais], [Total Acidentes])
+		lineageTag: d74398d4-0340-48ae-b151-c6478153d037
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Acidentes Noturnos' = DIVIDE([Acidentes Noturnos], [Total Acidentes])
+		lineageTag: bf28cf09-3ed9-48ba-823b-d460f39ae7b4
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Medidas = m
+		mode: import
+		queryGroup: Medidas
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	changedProperty = Name
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

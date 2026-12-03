@@ -1,0 +1,7 @@
+role Diretor
+	modelPermission: read
+
+	tablePermission Dim_Calendario = TRUE()
+
+	annotation PBI_Id = c52aff4ef62648c199619b7a9081b8af
+

@@ -1,0 +1,89 @@
+table Dim_Condicoes
+	lineageTag: 2a129058-d423-4fda-aa77-0a38d90c4e6e
+
+	column SK_Condicoes
+		dataType: int64
+		formatString: 0
+		lineageTag: b51f647e-a0f2-4114-857a-12ba3ca8e618
+		summarizeBy: none
+		sourceColumn: SK_Condicoes
+
+		annotation SummarizationSetBy = Automatic
+
+	column chave_condicoes
+		dataType: string
+		isHidden
+		lineageTag: b097564e-0842-42ad-8a7b-7bf08b6d0478
+		summarizeBy: none
+		sourceColumn: chave_condicoes
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column fase_dia
+		dataType: string
+		lineageTag: d7094272-c8b1-47f3-984a-eaf2d4ae877d
+		summarizeBy: none
+		sourceColumn: fase_dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column condicao_metereologica
+		dataType: string
+		lineageTag: 048e5f0f-d085-4fea-ba76-ccf44ed04f9a
+		summarizeBy: none
+		sourceColumn: condicao_metereologica
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_pista
+		dataType: string
+		lineageTag: 68d7819d-8973-4346-a29e-fd56b542efee
+		summarizeBy: none
+		sourceColumn: tipo_pista
+
+		annotation SummarizationSetBy = Automatic
+
+	column tracado_via
+		dataType: string
+		lineageTag: 67f3fb8c-2f88-4f38-bdda-90fd72f8105e
+		summarizeBy: none
+		sourceColumn: tracado_via
+
+		annotation SummarizationSetBy = Automatic
+
+	column sentido_via
+		dataType: string
+		lineageTag: f466dbd6-b965-467f-bf51-0f1f88ca4546
+		summarizeBy: none
+		sourceColumn: sentido_via
+
+		annotation SummarizationSetBy = Automatic
+
+	column uso_solo
+		dataType: string
+		lineageTag: 8f7c1266-8553-4fd3-b3b5-1fd68d1317fc
+		summarizeBy: none
+		sourceColumn: uso_solo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Condicoes = m
+		mode: import
+		queryGroup: Dimensoes
+		source =
+				let
+				    Cols = Table.SelectColumns(stg_acidentes,
+				        {"chave_condicoes", "fase_dia", "condicao_metereologica", "tipo_pista", "tracado_via", "sentido_via", "uso_solo"}),
+				    Distintos = Table.Distinct(Cols, {"chave_condicoes"}),
+				    SK = Table.AddIndexColumn(Distintos, "SK_Condicoes", 1, 1, Int64.Type),
+				    Ordem = Table.ReorderColumns(SK,
+				        {"SK_Condicoes", "chave_condicoes", "fase_dia", "condicao_metereologica", "tipo_pista", "tracado_via", "sentido_via", "uso_solo"})
+				in
+				    Ordem
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
