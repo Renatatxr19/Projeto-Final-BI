@@ -45,5 +45,8 @@ ref table Dim_Calendario
 ref table Dim_Hora
 ref table Medidas
 
+ref role Diretor
+ref role Superintendente_Go
+
 ref cultureInfo pt-BR
 
