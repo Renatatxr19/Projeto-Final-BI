@@ -12,9 +12,12 @@ table Dim_Condicoes
 
 	column chave_condicoes
 		dataType: string
+		isHidden
 		lineageTag: b097564e-0842-42ad-8a7b-7bf08b6d0478
 		summarizeBy: none
 		sourceColumn: chave_condicoes
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

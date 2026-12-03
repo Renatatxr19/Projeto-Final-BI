@@ -10,11 +10,6 @@ relationship AutoDetected_5b2aacc7-1ca2-4e6d-ac4e-fc0f447bccd6
 	fromColumn: Fato_Acidente.SK_Condicoes
 	toColumn: Dim_Condicoes.SK_Condicoes
 
-relationship 953658a3-d6a4-4922-bc4c-599012acc1ae
-	joinOnDateBehavior: datePartOnly
-	fromColumn: Dim_Calendario.Date
-	toColumn: LocalDateTable_e59576b9-898c-43dd-811f-7db90df62262.Date
-
 relationship a81990db-3fda-23ce-a885-d5e3f3a21549
 	fromColumn: Fato_Acidente.SK_Data
 	toColumn: Dim_Calendario.SK_Data

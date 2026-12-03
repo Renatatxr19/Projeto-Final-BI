@@ -4,5 +4,10 @@
   "displayName": "Página 1",
   "displayOption": "FitToPage",
   "height": 1080,
-  "width": 1920
+  "width": 1920,
+  "pageBinding": {
+    "name": "97a7cb679896a2c32260",
+    "type": "Default",
+    "parameters": []
+  }
 }

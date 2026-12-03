@@ -19,7 +19,7 @@
             "height": 272,
             "width": 234
           },
-          "zIndex": 1
+          "zIndex": 2
         },
         {
           "location": {
@@ -32,7 +32,7 @@
             "height": 272,
             "width": 234
           },
-          "zIndex": 2
+          "zIndex": 3
         },
         {
           "location": {
@@ -45,7 +45,7 @@
             "height": 200,
             "width": 234
           },
-          "zIndex": 3
+          "zIndex": 4
         },
         {
           "location": {
@@ -56,19 +56,6 @@
           "nodeLineageTag": "07a20f43-a37f-4494-9703-72f020d3e40f",
           "size": {
             "height": 300,
-            "width": 234
-          },
-          "zIndex": 4
-        },
-        {
-          "location": {
-            "x": 1136.2439379066498,
-            "y": 0
-          },
-          "nodeIndex": "Medidas",
-          "nodeLineageTag": "0cdcb452-1062-4e19-a446-8eb395c810e3",
-          "size": {
-            "height": 104,
             "width": 234
           },
           "zIndex": 5
@@ -95,6 +82,18 @@
           "nodeLineageTag": "7579575a-1335-4adf-868a-896381fcd392",
           "size": {
             "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1235.7254193881313,
+            "y": 351.52945805906154
+          },
+          "nodeIndex": "Medidas",
+          "size": {
+            "height": 104,
             "width": 234
           },
           "zIndex": 0

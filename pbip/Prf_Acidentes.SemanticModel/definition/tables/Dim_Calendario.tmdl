@@ -1,17 +1,14 @@
 table Dim_Calendario
 	lineageTag: 839d1700-8856-4f01-a99f-094f82b35806
+	dataCategory: Time
 
 	column Date
+		isKey
 		formatString: General Date
 		lineageTag: 654036bb-9172-4a03-a596-75997bd4290c
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Date]
-
-		variation Variação
-			isDefault
-			relationship: 953658a3-d6a4-4922-bc4c-599012acc1ae
-			defaultHierarchy: LocalDateTable_e59576b9-898c-43dd-811f-7db90df62262.'Hierarquia de datas'
 
 		annotation SummarizationSetBy = Automatic
 
