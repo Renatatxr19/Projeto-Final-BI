@@ -16,7 +16,7 @@ O relatório tem **3 páginas**, cada uma com um propósito distinto. Todas resp
 
 ## Página 1: Resumo Geral
 
-**Propósito:** dar ao gestor, em uma olhada, a situação dos 6 KPIs definidos em [`KPIs_OKRs.md`](KPIs_OKRs.md) e a tendência em relação ao ano anterior.
+**Propósito:** dar ao gestor, em uma olhada, a situação dos 6 KPIs definidos em [`kpis_okrs.md`](kpis_okrs.md) e a tendência em relação ao ano anterior.
 
 | Visual | Título | Campos |
 |---|---|---|
@@ -31,7 +31,7 @@ O relatório tem **3 páginas**, cada uma com um propósito distinto. Todas resp
 
 Os cartões exibem a meta logo abaixo do valor e usam formatação condicional (verde: meta atingida; vermelho: acima da meta).
 
-![Resumo Geral](imgs/Resumo geral.png)
+![Resumo Geral](../imgs/pagina1_resumo_geral.png)
 
 ---
 
@@ -47,7 +47,7 @@ Os cartões exibem a meta logo abaixo do valor e usam formatação condicional (
 | Gráfico de colunas | Acidentes por dia da semana | `dia_semana`, `Total Acidentes` |
 | Matriz | UF x fase do dia | Linhas: `uf`; Colunas: `fase_dia`; Valores: `Total Acidentes`, `Total Mortos`, `Taxa de Letalidade %` |
 
-![Causas e Perfil dos Acidentes](imgs/Causas e Perfil dos Acidentes (1).png)
+![Causas e Perfil dos Acidentes](../imgs/pagina2_causas_perfil.png)
 
 ---
 
@@ -63,7 +63,7 @@ Os cartões exibem a meta logo abaixo do valor e usam formatação condicional (
 
 A página permite detalhar de UF até município e registro individual por meio da matriz hierárquica (drill-down) e da tabela detalhada.
 
-![Mapa de Ocorrências](imgs/Mapa de Ocorrencias.png)
+![Mapa de Ocorrências](../imgs/pagina3_mapa_ocorrencias.png)
 
 ---
 
@@ -90,4 +90,4 @@ Além dos slicers, há um filtro no nível do relatório (`mes_num` ≤ 10) que 
 
 ## Segurança (RLS)
 
-O relatório usa Row-Level Security com dois papéis, `Diretor` (visão nacional) e `Superintendente_Go` (apenas GO). Os cartões do superintendente mostram valores de Goiás, enquanto as metas são nacionais, então essa visão é informativa. Detalhes em [`RLS.md`](RLS.md).
+O relatório usa Row-Level Security com dois papéis, `Diretor` (visão nacional) e `Superintendente_Go` (apenas GO). Os cartões do superintendente mostram valores de Goiás, enquanto as metas são nacionais, então essa visão é informativa. Detalhes em [`rls.md`](rls.md).
