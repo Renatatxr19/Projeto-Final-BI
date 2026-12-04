@@ -2,7 +2,7 @@
 
 Projeto: Acidentes em Rodovias Federais (PRF) | Autora: Renata Teixeira de Jesus
 
-Diagrama: [`modelo_dimensional.png`](imgs/Modelo_dimensional.png)
+Diagrama: [`modelo_dimensional.png`](../imgs/modelo_dimensional.png)
 
 ## 1. Granularidade da tabela fato
 
