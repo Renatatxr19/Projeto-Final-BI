@@ -57,13 +57,16 @@ O detalhamento do problema está em [`docs/problema_de_negocio.md`](docs/problem
 
 ### Modelo de dados
 
-Modelo em estrela, com uma tabela fato e dimensões:
+Modelo em estrela, com uma tabela fato (1 linha = 1 acidente) e cinco dimensões:
 
 | Tabela | Tipo | Descrição |
 |---|---|---|
-| `Fato_Acidentes` | Fato | Um registro por acidente (`id_acidente`, mortos, feridos, veículos, pessoas, fase do dia, causa, tipo etc.) |
-| `Dim_Local` | Dimensão | UF, BR, km, município |
-| `Dim_Tempo` | Dimensão | Data, ano, mês, dia da semana |
+| `Fato_Acidente` | Fato | Um registro por acidente (`id_acidente`, mortos, feridos, veículos, pessoas, km, latitude, longitude, `flag_fatal`) |
+| `Dim_Calendario` | Dimensão | Data, ano, mês, dia da semana |
+| `Dim_Hora` | Dimensão | Hora do dia (24 linhas) |
+| `Dim_Local` | Dimensão | UF, BR, município, regional, delegacia, UOP |
+| `Dim_Tipo_Acidente` | Dimensão | Causa, tipo e classificação do acidente |
+| `Dim_Condicoes` | Dimensão | Fase do dia, clima, tipo de pista, traçado, sentido da via, uso do solo |
 | `Medidas` | Tabela de medidas | Todas as medidas DAX do projeto |
 
 Os relacionamentos vão das dimensões para a fato, com filtro em uma única direção (dimensão → fato). As decisões de modelagem estão em [`docs/decisoes_de_modelagem.md`](docs/decisoes_de_modelagem.md).
@@ -126,9 +129,9 @@ Todas as medidas ficam na tabela `Medidas`.
 Exemplo das principais medidas:
 
 ```dax
-Total Acidentes = DISTINCTCOUNT ( Fato_Acidentes[id_acidente] )
+Total Acidentes = DISTINCTCOUNT ( Fato_Acidente[id_acidente] )
 
-Total Mortos = SUM ( Fato_Acidentes[mortos] )
+Total Mortos = SUM ( Fato_Acidente[mortos] )
 
 Taxa de Letalidade % = DIVIDE ( [Total Mortos], [Total Acidentes] ) * 100
 
@@ -143,7 +146,7 @@ Foram criados **2 papéis** que simulam perfis reais da estrutura da PRF.
 
 | Papel | Tabela | Filtro DAX | Perfil |
 |---|---|---|---|
-| `Diretor` | - | (sem filtro) | Direção de operações: visão nacional, todas as UFs |
+| `Diretor` | `Dim_Local` | `TRUE()` | Direção de operações: visão nacional, todas as UFs |
 | `Superintendente_Go` | `Dim_Local` | `[uf] = "GO"` | Superintendência Regional de Goiás |
 
 O filtro fica na dimensão `Dim_Local` e se propaga para a tabela fato por meio do relacionamento.
